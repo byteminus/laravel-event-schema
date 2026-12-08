@@ -5,7 +5,7 @@ Share versioned JSON event contracts and dispatch validated envelopes through La
 Requires Laravel Rust 0.2 and Rust 1.99 or later.
 
 ```sh
-cargo add laravel-event-schema --git https://github.com/byteminus/laravel-event-schema --tag v0.1.0
+cargo add laravel-event-schema --git https://github.com/byteminus/laravel-event-schema --tag v1.0.0
 cargo add serde --features derive
 ```
 
