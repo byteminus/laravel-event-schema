@@ -24,13 +24,18 @@ fn round_trips_typed_metadata_and_payload() {
         serde_json::from_slice::<serde_json::Value>(&encoded).unwrap(),
         json!({"type":"order.placed", "version":1, "payload":{"order_id":42}})
     );
-    assert_eq!(Envelope::<OrderPlaced>::from_json(&encoded).unwrap(), envelope);
+    assert_eq!(
+        Envelope::<OrderPlaced>::from_json(&encoded).unwrap(),
+        envelope
+    );
 }
 
 #[test]
 fn distinguishes_identity_and_payload_failures() {
     assert!(matches!(
-        Envelope::<OrderPlaced>::from_json(br#"{"type":"order.cancelled","version":1,"payload":{}}"#),
+        Envelope::<OrderPlaced>::from_json(
+            br#"{"type":"order.cancelled","version":1,"payload":{}}"#
+        ),
         Err(SchemaError::UnexpectedName { .. })
     ));
     assert!(matches!(
@@ -77,7 +82,5 @@ async fn dispatches_the_validated_envelope(_app: Application) {
         .dispatch()
         .await
         .unwrap();
-    events.assert_dispatched_where::<Envelope<OrderPlaced>>(|event| {
-        event.payload().order_id == 42
-    });
+    events.assert_dispatched_where::<Envelope<OrderPlaced>>(|event| event.payload().order_id == 42);
 }

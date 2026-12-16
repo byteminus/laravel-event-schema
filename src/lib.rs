@@ -37,7 +37,10 @@ pub enum SchemaError {
     Envelope(#[source] serde_json::Error),
     /// The wire event type does not match the requested payload type.
     #[error("expected event {expected:?}, got {actual:?}")]
-    UnexpectedName { expected: &'static str, actual: String },
+    UnexpectedName {
+        expected: &'static str,
+        actual: String,
+    },
     /// The event version is unsupported by the requested payload type.
     #[error("expected event version {expected}, got {actual}")]
     UnsupportedVersion { expected: NonZeroU16, actual: u16 },
@@ -53,7 +56,11 @@ impl<T: EventSchema> Envelope<T> {
             return Err(SchemaError::InvalidName(T::NAME));
         }
 
-        Ok(Self { name: T::NAME, version: T::VERSION, payload })
+        Ok(Self {
+            name: T::NAME,
+            version: T::VERSION,
+            payload,
+        })
     }
 
     /// Returns the payload without the wire metadata.
